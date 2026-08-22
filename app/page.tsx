@@ -1630,7 +1630,7 @@ export default function CybersecFieldManual() {
         </div>
       </header>
 
-      <div className="flex flex-1 gap-6 px-4 py-6 sm:px-6">
+      <div className="flex flex-col md:flex-row flex-1 gap-6 px-3 py-6 sm:px-6 w-full max-w-full overflow-x-hidden">
         {/* -------------------------- Desktop sidebar -------------------------- */}
         <aside className="hidden w-56 shrink-0 md:block">
           <nav className="sticky top-24 flex flex-col gap-1">
