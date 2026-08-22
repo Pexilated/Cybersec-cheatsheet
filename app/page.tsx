@@ -34,7 +34,7 @@ import {
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
 
-type CardCategory = "cli" | "linux" | "nmap" | "ports" | "websec" | "acronyms";
+type CardCategory = "cli" | "nmap" | "ports" | "websec" | "acronyms";
 type TabId = "all" | CardCategory | "shell" | "cidr";
 
 interface CheatEntry {
@@ -54,11 +54,12 @@ interface CheatEntry {
 const CHEAT_SHEET_DATA: CheatEntry[] = [
   // ---------------- Linux & Windows CLI ----------------
   
-// ---------------- Linux Fundamentals (core commands) ----------------
+
+  // ---------------- Linux Fundamentals (core commands) ----------------
 {
   id: "lnx-pwd",
   title: "pwd — Print Working Directory",
-  category: "linux",
+  category: "cli",
   description:
     "Prints the full absolute path of the current directory. The fastest way to confirm exactly where you are in the filesystem before running a relative-path command.",
   command: "pwd",
@@ -67,7 +68,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-ls",
   title: "ls — List Directory Contents",
-  category: "linux",
+  category: "cli",
   description:
     "Lists files and directories. -l gives the long format (permissions, owner, size, modified date); -a includes hidden dotfiles. One of the most-used commands in any Linux session.",
   command: "ls -la",
@@ -76,16 +77,16 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-cd",
   title: "cd — Change Directory",
-  category: "linux",
+  category: "cli",
   description:
     "Moves between directories. '..' goes up one level, '~' jumps to your home directory, and 'cd -' returns to the previous directory you were in.",
-  command: "cd /var/www\ncd ..\ncd ~",
+  command: `cd /var/www\ncd ..\ncd ~`,
   tags: ["linux", "navigation", "basics"],
 },
 {
   id: "lnx-mkdir",
   title: "mkdir — Make Directory",
-  category: "linux",
+  category: "cli",
   description:
     "Creates a new directory. -p creates any missing parent directories along the path in one shot instead of erroring out.",
   command: "mkdir -p project/src/utils",
@@ -94,7 +95,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-touch",
   title: "touch — Create Empty File / Update Timestamp",
-  category: "linux",
+  category: "cli",
   description:
     "Creates an empty file if it doesn't exist, or updates its last-modified timestamp if it does. Quick way to scaffold placeholder files.",
   command: "touch notes.txt",
@@ -103,7 +104,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-cp",
   title: "cp — Copy Files & Directories",
-  category: "linux",
+  category: "cli",
   description:
     "Copies files or, with -r (recursive), entire directory trees. Add -v for verbose output when copying a lot of files and you want to watch progress.",
   command: "cp -r source_dir/ backup_dir/",
@@ -112,7 +113,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-mv",
   title: "mv — Move / Rename",
-  category: "linux",
+  category: "cli",
   description:
     "Moves a file or directory to a new location — and since Linux has no separate 'rename' command, moving a file within the same directory under a new name is how you rename it.",
   command: "mv old_name.txt new_name.txt",
@@ -121,7 +122,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-rm",
   title: "rm — Remove Files & Directories",
-  category: "linux",
+  category: "cli",
   description:
     "Deletes files. -r removes directories recursively, -f forces deletion without prompting. There's no recycle bin — double-check the path before running with -rf.",
   command: "rm -rf temp_folder/",
@@ -130,7 +131,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-cat",
   title: "cat — Concatenate & Display Files",
-  category: "linux",
+  category: "cli",
   description:
     "Prints a file's entire contents to the terminal in one go. Also used to quickly concatenate multiple files together (cat file1 file2 > combined.txt).",
   command: "cat /etc/hostname",
@@ -139,7 +140,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-less",
   title: "less — Page Through a File",
-  category: "linux",
+  category: "cli",
   description:
     "Opens a file in a scrollable pager instead of dumping it all to the screen at once — essential for large log files. Use '/searchterm' to search and 'q' to quit.",
   command: "less /var/log/syslog",
@@ -148,7 +149,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-head",
   title: "head — View the Start of a File",
-  category: "linux",
+  category: "cli",
   description:
     "Prints the first N lines of a file (default 10). Handy for peeking at a huge file's structure without opening the whole thing.",
   command: "head -n 20 access.log",
@@ -157,7 +158,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-tail",
   title: "tail — View the End of a File",
-  category: "linux",
+  category: "cli",
   description:
     "Prints the last N lines of a file (default 10). -f 'follows' the file, streaming new lines live as they're written — the standard way to watch a log in real time.",
   command: "tail -f /var/log/auth.log",
@@ -166,7 +167,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-echo",
   title: "echo — Print Text / Expand Variables",
-  category: "linux",
+  category: "cli",
   description:
     "Prints text or an expanded variable to the terminal. Also commonly used with redirection to write content into a file, e.g. appending a line to a config.",
   command: 'echo "$PATH"',
@@ -175,7 +176,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-find",
   title: "find — Search the Filesystem",
-  category: "linux",
+  category: "cli",
   description:
     "Recursively searches a directory tree by name, type, size, permissions, or modification time. Here it finds every .log file under /home modified in the last day.",
   command: "find /home -name '*.log' -mtime -1",
@@ -184,7 +185,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-grep",
   title: "grep — Search Text with Patterns",
-  category: "linux",
+  category: "cli",
   description:
     "Searches file contents for a pattern. -r recurses through directories, -n prints matching line numbers. Pair with -E for extended regular expressions.",
   command: "grep -rn 'ERROR' /var/log/app/",
@@ -193,7 +194,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-chmod",
   title: "chmod — Change File Permissions",
-  category: "linux",
+  category: "cli",
   description:
     "Sets read/write/execute permissions for owner, group, and others using octal notation (7=rwx, 5=r-x). 755 is the classic 'executable script, readable by everyone' set.",
   command: "chmod 755 deploy.sh",
@@ -202,7 +203,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-chown",
   title: "chown — Change File Ownership",
-  category: "linux",
+  category: "cli",
   description:
     "Changes the user and group that own a file or directory. -R applies it recursively — common after deploying files as root that a service account needs to own.",
   command: "chown -R www-data:www-data /var/www/html",
@@ -211,7 +212,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-sudo",
   title: "sudo — Run as Another User (Superuser)",
-  category: "linux",
+  category: "cli",
   description:
     "Executes a single command with elevated (typically root) privileges, prompting for your own password rather than root's. 'sudo -l' shows exactly what you're permitted to run.",
   command: "sudo systemctl restart nginx",
@@ -220,7 +221,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-whoami",
   title: "whoami — Current Username",
-  category: "linux",
+  category: "cli",
   description:
     "Prints the username of the currently logged-in (or currently effective, if you've sudo'd/su'd) user. A one-word sanity check for which account a shell is running as.",
   command: "whoami",
@@ -229,7 +230,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-history",
   title: "history — Command History",
-  category: "linux",
+  category: "cli",
   description:
     "Lists every command previously run in the shell session, numbered. Re-run any entry with '!<number>' instead of retyping it.",
   command: "history | grep ssh",
@@ -238,7 +239,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-man",
   title: "man — Manual Pages",
-  category: "linux",
+  category: "cli",
   description:
     "Opens the full reference manual for a command — usage, every flag, and examples. Almost always faster and more complete than a web search for anything already installed on the box.",
   command: "man tar",
@@ -247,7 +248,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-ps",
   title: "ps — Snapshot of Running Processes",
-  category: "linux",
+  category: "cli",
   description:
     "Lists every running process with its PID, owning user, CPU/memory usage, and full command line. 'aux' shows all processes, for all users, in a user-oriented format.",
   command: "ps aux",
@@ -256,7 +257,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-top",
   title: "top — Live Process Monitor",
-  category: "linux",
+  category: "cli",
   description:
     "Opens a live, auto-refreshing view of running processes sorted by resource usage — the go-to first check when a box feels slow. Press 'q' to quit, 'k' to kill a PID.",
   command: "top",
@@ -265,7 +266,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-kill",
   title: "kill — Terminate a Process",
-  category: "linux",
+  category: "cli",
   description:
     "Sends a signal to a process by PID. -9 (SIGKILL) forces an immediate, un-catchable kill; a plain 'kill' sends SIGTERM first for a graceful shutdown.",
   command: "kill -9 1234",
@@ -274,7 +275,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-df",
   title: "df — Disk Free Space",
-  category: "linux",
+  category: "cli",
   description:
     "Shows free and used disk space per mounted filesystem. -h prints sizes in human-readable form — usually the first thing to check when a box says 'no space left on device.'",
   command: "df -h",
@@ -283,7 +284,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-du",
   title: "du — Disk Usage",
-  category: "linux",
+  category: "cli",
   description:
     "Shows how much disk space files/directories are actually consuming. -s summarizes each argument as a single total, -h makes it human-readable — great for hunting down what's filling a partition.",
   command: "du -sh /var/log/*",
@@ -292,7 +293,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-free",
   title: "free — Memory Usage",
-  category: "linux",
+  category: "cli",
   description:
     "Displays total, used, and available RAM and swap. -h formats the numbers in human-readable units — a quick way to confirm whether a slow box is memory-starved.",
   command: "free -h",
@@ -301,16 +302,16 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-ip",
   title: "ip — Network Interfaces & Routing",
-  category: "linux",
+  category: "cli",
   description:
     "The modern replacement for 'ifconfig'/'route'. 'ip a' lists all interfaces and their addresses; 'ip route' shows the routing table, including the default gateway.",
-  command: "ip a\nip route",
+  command: `ip a\nip route`,
   tags: ["linux", "networking", "enumeration"],
 },
 {
   id: "lnx-ping",
   title: "ping — Test Host Reachability",
-  category: "linux",
+  category: "cli",
   description:
     "Sends ICMP echo requests to check whether a host is reachable and measure round-trip latency. -c 4 limits it to 4 packets instead of running forever.",
   command: "ping -c 4 8.8.8.8",
@@ -319,7 +320,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-curl",
   title: "curl — Transfer Data / Test HTTP Endpoints",
-  category: "linux",
+  category: "cli",
   description:
     "Sends an HTTP(S) request from the command line. -I fetches headers only, -s silences the progress meter — a fast way to sanity-check an endpoint or redirect chain without a browser.",
   command: "curl -sI https://example.com",
@@ -328,7 +329,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-ss",
   title: "ss — Socket Statistics",
-  category: "linux",
+  category: "cli",
   description:
     "Lists listening and established sockets with owning process info. The modern, faster replacement for 'netstat' — first stop for checking what's bound to which ports.",
   command: "ss -tulpn",
@@ -337,7 +338,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-ssh",
   title: "ssh — Secure Shell Remote Login",
-  category: "linux",
+  category: "cli",
   description:
     "Opens an encrypted remote shell session on another machine. Add -i to specify a private key file, or -L/-R to set up port forwarding instead of (or alongside) a login shell.",
   command: "ssh user@10.10.10.10 -p 22",
@@ -346,7 +347,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-scp",
   title: "scp — Secure Copy Over SSH",
-  category: "linux",
+  category: "cli",
   description:
     "Copies files to or from a remote machine over an encrypted SSH connection, using the same syntax and auth as ssh. Add -r to copy an entire directory recursively.",
   command: "scp file.txt user@10.10.10.10:/home/user/",
@@ -355,7 +356,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-tar",
   title: "tar — Archive & Compress Files",
-  category: "linux",
+  category: "cli",
   description:
     "Bundles files into a single archive. -c creates, -z compresses with gzip, -v is verbose, -f names the output file. Use -xzvf to extract a .tar.gz back out.",
   command: "tar -czvf backup.tar.gz /var/www/html",
@@ -364,26 +365,25 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
 {
   id: "lnx-systemctl",
   title: "systemctl — Control systemd Services",
-  category: "linux",
+  category: "cli",
   description:
     "Manages systemd-controlled services: check status, start/stop/restart, or enable a service to launch automatically on boot. The standard service manager on most modern distros.",
-  command: "systemctl status nginx\nsystemctl restart nginx",
+  command: `systemctl status nginx\nsystemctl restart nginx`,
   tags: ["linux", "services", "administration"],
 },
 {
   id: "lnx-journalctl",
   title: "journalctl — Query systemd Logs",
-  category: "linux",
+  category: "cli",
   description:
     "Reads the systemd journal — centralized logs for services and the boot process. -u filters to a specific unit, -f follows new entries live, similar to 'tail -f' but for systemd logs.",
   command: "journalctl -u nginx -f",
   tags: ["linux", "logs", "administration"],
 },
   
-  
   {
     id: "cli-01",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Find SUID Binaries",
     command: "find / -perm -4000 -type f 2>/dev/null",
@@ -393,7 +393,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-02",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Netcat Listener",
     command: "nc -lvnp 4444",
@@ -403,7 +403,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-03",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "SSH Local Port Forward",
     command: "ssh -L 8080:127.0.0.1:80 user@target -N",
@@ -413,7 +413,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-04",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Enumerate Local Users",
     command: "net user",
@@ -423,7 +423,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-07",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Check Sudo Permissions",
     command: "sudo -l",
@@ -433,7 +433,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-08",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Enumerate Cron Jobs",
     command: "cat /etc/crontab; ls -la /etc/cron.*; crontab -l",
@@ -443,7 +443,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-09",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Find World-Writable Files & Dirs",
     command: "find / -writable -type f 2>/dev/null | grep -v '^/proc'",
@@ -453,7 +453,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-10",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "List Linux Capabilities",
     command: "getcap -r / 2>/dev/null",
@@ -463,7 +463,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-11",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Run LinPEAS",
     command:
@@ -474,7 +474,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-12",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Serve Files over HTTP",
     command: "python3 -m http.server 8000",
@@ -484,7 +484,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-13",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Active Listening Ports & Sockets",
     command: "ss -tulpn",
@@ -494,7 +494,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-14",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Stabilize a Raw Reverse Shell",
     command:
@@ -505,7 +505,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-15",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Recursive Secret Grep",
     command:
@@ -516,7 +516,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-16",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Kernel & OS Fingerprint",
     command: "uname -a; cat /etc/os-release",
@@ -526,7 +526,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-17",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Read /etc/passwd for User Enumeration",
     command: "cat /etc/passwd",
@@ -536,7 +536,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-18",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "Generate an SSH Key Pair",
     command: 'ssh-keygen -t ed25519 -f id_ed25519 -N ""',
@@ -546,7 +546,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-19",
-    category: "linux",
+    category: "cli",
     os: "Linux",
     title: "tmux Detachable Session",
     command: "tmux new -s pentest",
@@ -556,7 +556,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-20",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "System Information",
     command: "systeminfo",
@@ -566,7 +566,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-21",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Current Privileges",
     command: "whoami /priv",
@@ -576,7 +576,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-22",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Group Memberships",
     command: "whoami /groups",
@@ -586,7 +586,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-23",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Active Connections & Owning Process",
     command: "netstat -ano",
@@ -596,7 +596,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-24",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Scheduled Tasks Enumeration",
     command: "schtasks /query /fo LIST /v",
@@ -606,7 +606,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-25",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Download File with PowerShell",
     command:
@@ -617,7 +617,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-26",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "certutil Download Trick",
     command:
@@ -628,7 +628,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-27",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Local Administrators Group",
     command: "net localgroup administrators",
@@ -638,7 +638,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-28",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Dump Credentials with Mimikatz",
     command:
@@ -649,7 +649,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-05",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "PowerShell Download Cradle",
     command:
@@ -660,7 +660,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
   },
   {
     id: "cli-06",
-    category: "linux",
+    category: "cli",
     os: "Windows",
     title: "Dump SAM & SYSTEM Hives",
     command:
