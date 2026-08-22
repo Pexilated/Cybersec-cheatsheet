@@ -53,6 +53,334 @@ interface CheatEntry {
 
 const CHEAT_SHEET_DATA: CheatEntry[] = [
   // ---------------- Linux & Windows CLI ----------------
+  
+// ---------------- Linux Fundamentals (core commands) ----------------
+{
+  id: "lnx-pwd",
+  title: "pwd — Print Working Directory",
+  category: "cli",
+  description:
+    "Prints the full absolute path of the current directory. The fastest way to confirm exactly where you are in the filesystem before running a relative-path command.",
+  command: "pwd",
+  tags: ["linux", "navigation", "basics"],
+},
+{
+  id: "lnx-ls",
+  title: "ls — List Directory Contents",
+  category: "cli",
+  description:
+    "Lists files and directories. -l gives the long format (permissions, owner, size, modified date); -a includes hidden dotfiles. One of the most-used commands in any Linux session.",
+  command: "ls -la",
+  tags: ["linux", "navigation", "basics"],
+},
+{
+  id: "lnx-cd",
+  title: "cd — Change Directory",
+  category: "cli",
+  description:
+    "Moves between directories. '..' goes up one level, '~' jumps to your home directory, and 'cd -' returns to the previous directory you were in.",
+  command: "cd /var/www\ncd ..\ncd ~",
+  tags: ["linux", "navigation", "basics"],
+},
+{
+  id: "lnx-mkdir",
+  title: "mkdir — Make Directory",
+  category: "cli",
+  description:
+    "Creates a new directory. -p creates any missing parent directories along the path in one shot instead of erroring out.",
+  command: "mkdir -p project/src/utils",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-touch",
+  title: "touch — Create Empty File / Update Timestamp",
+  category: "cli",
+  description:
+    "Creates an empty file if it doesn't exist, or updates its last-modified timestamp if it does. Quick way to scaffold placeholder files.",
+  command: "touch notes.txt",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-cp",
+  title: "cp — Copy Files & Directories",
+  category: "cli",
+  description:
+    "Copies files or, with -r (recursive), entire directory trees. Add -v for verbose output when copying a lot of files and you want to watch progress.",
+  command: "cp -r source_dir/ backup_dir/",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-mv",
+  title: "mv — Move / Rename",
+  category: "cli",
+  description:
+    "Moves a file or directory to a new location — and since Linux has no separate 'rename' command, moving a file within the same directory under a new name is how you rename it.",
+  command: "mv old_name.txt new_name.txt",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-rm",
+  title: "rm — Remove Files & Directories",
+  category: "cli",
+  description:
+    "Deletes files. -r removes directories recursively, -f forces deletion without prompting. There's no recycle bin — double-check the path before running with -rf.",
+  command: "rm -rf temp_folder/",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-cat",
+  title: "cat — Concatenate & Display Files",
+  category: "cli",
+  description:
+    "Prints a file's entire contents to the terminal in one go. Also used to quickly concatenate multiple files together (cat file1 file2 > combined.txt).",
+  command: "cat /etc/hostname",
+  tags: ["linux", "filesystem", "basics"],
+},
+{
+  id: "lnx-less",
+  title: "less — Page Through a File",
+  category: "cli",
+  description:
+    "Opens a file in a scrollable pager instead of dumping it all to the screen at once — essential for large log files. Use '/searchterm' to search and 'q' to quit.",
+  command: "less /var/log/syslog",
+  tags: ["linux", "logs", "basics"],
+},
+{
+  id: "lnx-head",
+  title: "head — View the Start of a File",
+  category: "cli",
+  description:
+    "Prints the first N lines of a file (default 10). Handy for peeking at a huge file's structure without opening the whole thing.",
+  command: "head -n 20 access.log",
+  tags: ["linux", "logs", "basics"],
+},
+{
+  id: "lnx-tail",
+  title: "tail — View the End of a File",
+  category: "cli",
+  description:
+    "Prints the last N lines of a file (default 10). -f 'follows' the file, streaming new lines live as they're written — the standard way to watch a log in real time.",
+  command: "tail -f /var/log/auth.log",
+  tags: ["linux", "logs", "basics"],
+},
+{
+  id: "lnx-echo",
+  title: "echo — Print Text / Expand Variables",
+  category: "cli",
+  description:
+    "Prints text or an expanded variable to the terminal. Also commonly used with redirection to write content into a file, e.g. appending a line to a config.",
+  command: 'echo "$PATH"',
+  tags: ["linux", "shell", "basics"],
+},
+{
+  id: "lnx-find",
+  title: "find — Search the Filesystem",
+  category: "cli",
+  description:
+    "Recursively searches a directory tree by name, type, size, permissions, or modification time. Here it finds every .log file under /home modified in the last day.",
+  command: "find /home -name '*.log' -mtime -1",
+  tags: ["linux", "filesystem", "enumeration"],
+},
+{
+  id: "lnx-grep",
+  title: "grep — Search Text with Patterns",
+  category: "cli",
+  description:
+    "Searches file contents for a pattern. -r recurses through directories, -n prints matching line numbers. Pair with -E for extended regular expressions.",
+  command: "grep -rn 'ERROR' /var/log/app/",
+  tags: ["linux", "text-processing", "logs"],
+},
+{
+  id: "lnx-chmod",
+  title: "chmod — Change File Permissions",
+  category: "cli",
+  description:
+    "Sets read/write/execute permissions for owner, group, and others using octal notation (7=rwx, 5=r-x). 755 is the classic 'executable script, readable by everyone' set.",
+  command: "chmod 755 deploy.sh",
+  tags: ["linux", "permissions", "filesystem"],
+},
+{
+  id: "lnx-chown",
+  title: "chown — Change File Ownership",
+  category: "cli",
+  description:
+    "Changes the user and group that own a file or directory. -R applies it recursively — common after deploying files as root that a service account needs to own.",
+  command: "chown -R www-data:www-data /var/www/html",
+  tags: ["linux", "permissions", "filesystem"],
+},
+{
+  id: "lnx-sudo",
+  title: "sudo — Run as Another User (Superuser)",
+  category: "cli",
+  description:
+    "Executes a single command with elevated (typically root) privileges, prompting for your own password rather than root's. 'sudo -l' shows exactly what you're permitted to run.",
+  command: "sudo systemctl restart nginx",
+  tags: ["linux", "permissions", "administration"],
+},
+{
+  id: "lnx-whoami",
+  title: "whoami — Current Username",
+  category: "cli",
+  description:
+    "Prints the username of the currently logged-in (or currently effective, if you've sudo'd/su'd) user. A one-word sanity check for which account a shell is running as.",
+  command: "whoami",
+  tags: ["linux", "basics", "enumeration"],
+},
+{
+  id: "lnx-history",
+  title: "history — Command History",
+  category: "cli",
+  description:
+    "Lists every command previously run in the shell session, numbered. Re-run any entry with '!<number>' instead of retyping it.",
+  command: "history | grep ssh",
+  tags: ["linux", "shell", "basics"],
+},
+{
+  id: "lnx-man",
+  title: "man — Manual Pages",
+  category: "cli",
+  description:
+    "Opens the full reference manual for a command — usage, every flag, and examples. Almost always faster and more complete than a web search for anything already installed on the box.",
+  command: "man tar",
+  tags: ["linux", "basics", "documentation"],
+},
+{
+  id: "lnx-ps",
+  title: "ps — Snapshot of Running Processes",
+  category: "cli",
+  description:
+    "Lists every running process with its PID, owning user, CPU/memory usage, and full command line. 'aux' shows all processes, for all users, in a user-oriented format.",
+  command: "ps aux",
+  tags: ["linux", "processes", "enumeration"],
+},
+{
+  id: "lnx-top",
+  title: "top — Live Process Monitor",
+  category: "cli",
+  description:
+    "Opens a live, auto-refreshing view of running processes sorted by resource usage — the go-to first check when a box feels slow. Press 'q' to quit, 'k' to kill a PID.",
+  command: "top",
+  tags: ["linux", "processes", "monitoring"],
+},
+{
+  id: "lnx-kill",
+  title: "kill — Terminate a Process",
+  category: "cli",
+  description:
+    "Sends a signal to a process by PID. -9 (SIGKILL) forces an immediate, un-catchable kill; a plain 'kill' sends SIGTERM first for a graceful shutdown.",
+  command: "kill -9 1234",
+  tags: ["linux", "processes", "administration"],
+},
+{
+  id: "lnx-df",
+  title: "df — Disk Free Space",
+  category: "cli",
+  description:
+    "Shows free and used disk space per mounted filesystem. -h prints sizes in human-readable form — usually the first thing to check when a box says 'no space left on device.'",
+  command: "df -h",
+  tags: ["linux", "disk", "monitoring"],
+},
+{
+  id: "lnx-du",
+  title: "du — Disk Usage",
+  category: "cli",
+  description:
+    "Shows how much disk space files/directories are actually consuming. -s summarizes each argument as a single total, -h makes it human-readable — great for hunting down what's filling a partition.",
+  command: "du -sh /var/log/*",
+  tags: ["linux", "disk", "monitoring"],
+},
+{
+  id: "lnx-free",
+  title: "free — Memory Usage",
+  category: "cli",
+  description:
+    "Displays total, used, and available RAM and swap. -h formats the numbers in human-readable units — a quick way to confirm whether a slow box is memory-starved.",
+  command: "free -h",
+  tags: ["linux", "memory", "monitoring"],
+},
+{
+  id: "lnx-ip",
+  title: "ip — Network Interfaces & Routing",
+  category: "cli",
+  description:
+    "The modern replacement for 'ifconfig'/'route'. 'ip a' lists all interfaces and their addresses; 'ip route' shows the routing table, including the default gateway.",
+  command: "ip a\nip route",
+  tags: ["linux", "networking", "enumeration"],
+},
+{
+  id: "lnx-ping",
+  title: "ping — Test Host Reachability",
+  category: "cli",
+  description:
+    "Sends ICMP echo requests to check whether a host is reachable and measure round-trip latency. -c 4 limits it to 4 packets instead of running forever.",
+  command: "ping -c 4 8.8.8.8",
+  tags: ["linux", "networking", "basics"],
+},
+{
+  id: "lnx-curl",
+  title: "curl — Transfer Data / Test HTTP Endpoints",
+  category: "cli",
+  description:
+    "Sends an HTTP(S) request from the command line. -I fetches headers only, -s silences the progress meter — a fast way to sanity-check an endpoint or redirect chain without a browser.",
+  command: "curl -sI https://example.com",
+  tags: ["linux", "networking", "http"],
+},
+{
+  id: "lnx-ss",
+  title: "ss — Socket Statistics",
+  category: "cli",
+  description:
+    "Lists listening and established sockets with owning process info. The modern, faster replacement for 'netstat' — first stop for checking what's bound to which ports.",
+  command: "ss -tulpn",
+  tags: ["linux", "networking", "enumeration"],
+},
+{
+  id: "lnx-ssh",
+  title: "ssh — Secure Shell Remote Login",
+  category: "cli",
+  description:
+    "Opens an encrypted remote shell session on another machine. Add -i to specify a private key file, or -L/-R to set up port forwarding instead of (or alongside) a login shell.",
+  command: "ssh user@10.10.10.10 -p 22",
+  tags: ["linux", "networking", "remote-access"],
+},
+{
+  id: "lnx-scp",
+  title: "scp — Secure Copy Over SSH",
+  category: "cli",
+  description:
+    "Copies files to or from a remote machine over an encrypted SSH connection, using the same syntax and auth as ssh. Add -r to copy an entire directory recursively.",
+  command: "scp file.txt user@10.10.10.10:/home/user/",
+  tags: ["linux", "networking", "file-transfer"],
+},
+{
+  id: "lnx-tar",
+  title: "tar — Archive & Compress Files",
+  category: "cli",
+  description:
+    "Bundles files into a single archive. -c creates, -z compresses with gzip, -v is verbose, -f names the output file. Use -xzvf to extract a .tar.gz back out.",
+  command: "tar -czvf backup.tar.gz /var/www/html",
+  tags: ["linux", "filesystem", "backup"],
+},
+{
+  id: "lnx-systemctl",
+  title: "systemctl — Control systemd Services",
+  category: "cli",
+  description:
+    "Manages systemd-controlled services: check status, start/stop/restart, or enable a service to launch automatically on boot. The standard service manager on most modern distros.",
+  command: "systemctl status nginx\nsystemctl restart nginx",
+  tags: ["linux", "services", "administration"],
+},
+{
+  id: "lnx-journalctl",
+  title: "journalctl — Query systemd Logs",
+  category: "cli",
+  description:
+    "Reads the systemd journal — centralized logs for services and the boot process. -u filters to a specific unit, -f follows new entries live, similar to 'tail -f' but for systemd logs.",
+  command: "journalctl -u nginx -f",
+  tags: ["linux", "logs", "administration"],
+},
+  
+  
   {
     id: "cli-01",
     category: "cli",
@@ -1630,7 +1958,7 @@ export default function CybersecFieldManual() {
         </div>
       </header>
 
-      <div className="flex flex-col md:flex-row flex-1 gap-6 px-3 py-6 sm:px-6 w-full max-w-full overflow-x-hidden">
+      <div className="flex flex-1 gap-6 px-4 py-6 sm:px-6">
         {/* -------------------------- Desktop sidebar -------------------------- */}
         <aside className="hidden w-56 shrink-0 md:block">
           <nav className="sticky top-24 flex flex-col gap-1">
@@ -1674,7 +2002,7 @@ export default function CybersecFieldManual() {
         </aside>
 
         {/* -------------------------- Main content -------------------------- */}
-        <main className="min-w-0 flex-1 px-3 py-4 md:px-6">
+        <main className="min-w-0 flex-1">
           {isSearching ? (
             <SearchResultsView
               query={query}
@@ -1716,7 +2044,7 @@ function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <div className="flex flex-col md:flex-row min-h-screen">
+    <div className="mb-4 flex items-center gap-2.5">
       <Icon className="h-4 w-4 text-emerald-400" />
       <div>
         <h2 className="text-base font-semibold text-zinc-100">{title}</h2>
