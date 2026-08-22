@@ -1674,7 +1674,7 @@ export default function CybersecFieldManual() {
         </aside>
 
         {/* -------------------------- Main content -------------------------- */}
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 px-3 py-4 md:px-6">
           {isSearching ? (
             <SearchResultsView
               query={query}
@@ -1716,7 +1716,7 @@ function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-4 flex items-center gap-2.5">
+    <div className="flex flex-col md:flex-row min-h-screen">
       <Icon className="h-4 w-4 text-emerald-400" />
       <div>
         <h2 className="text-base font-semibold text-zinc-100">{title}</h2>
