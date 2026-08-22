@@ -54,8 +54,371 @@ interface CheatEntry {
 const CHEAT_SHEET_DATA: CheatEntry[] = [
   // ---------------- Linux & Windows CLI ----------------
   
+  // ---------------- Linux Fundamentals (1–36) ----------------
   {
-    id: "cli-01",
+    id: "1",
+    category: "cli",
+    os: "Linux",
+    title: "pwd — Print Working Directory",
+    command: "pwd",
+    description:
+      "Prints the full absolute path of the current directory. The fastest way to confirm exactly where you are in the filesystem before running a relative-path command.",
+    tags: ["linux", "navigation", "basics"],
+  },
+  {
+    id: "2",
+    category: "cli",
+    os: "Linux",
+    title: "ls — List Directory Contents",
+    command: "ls -la",
+    description:
+      "Lists files and directories. -l gives the long format (permissions, owner, size, modified date); -a includes hidden dotfiles. One of the most-used commands in any Linux session.",
+    tags: ["linux", "navigation", "basics"],
+  },
+  {
+    id: "3",
+    category: "cli",
+    os: "Linux",
+    title: "cd — Change Directory",
+    command: "cd /var/www\ncd ..\ncd ~",
+    description:
+      "Moves between directories. '..' goes up one level, '~' jumps to your home directory, and 'cd -' returns to the previous directory you were in.",
+    tags: ["linux", "navigation", "basics"],
+  },
+  {
+    id: "4",
+    category: "cli",
+    os: "Linux",
+    title: "mkdir — Make Directory",
+    command: "mkdir -p project/src/utils",
+    description:
+      "Creates a new directory. -p creates any missing parent directories along the path in one shot instead of erroring out.",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "5",
+    category: "cli",
+    os: "Linux",
+    title: "touch — Create Empty File / Update Timestamp",
+    command: "touch notes.txt",
+    description:
+      "Creates an empty file if it doesn't exist, or updates its last-modified timestamp if it does. Quick way to scaffold placeholder files.",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "6",
+    category: "cli",
+    os: "Linux",
+    title: "cp — Copy Files & Directories",
+    command: "cp -r source_dir/ backup_dir/",
+    description:
+      "Copies files or, with -r (recursive), entire directory trees. Add -v for verbose output when copying a lot of files and you want to watch progress.",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "7",
+    category: "cli",
+    os: "Linux",
+    title: "mv — Move / Rename",
+    command: "mv old_name.txt new_name.txt",
+    description:
+      "Moves a file or directory to a new location — and since Linux has no separate 'rename' command, moving a file within the same directory under a new name is how you rename it.",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "8",
+    category: "cli",
+    os: "Linux",
+    title: "rm — Remove Files & Directories",
+    command: "rm -rf temp_folder/",
+    description:
+      "Deletes files. -r removes directories recursively, -f forces deletion without prompting. There's no recycle bin — double-check the path before running with -rf.",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "9",
+    category: "cli",
+    os: "Linux",
+    title: "cat — Concatenate & Display Files",
+    command: "cat /etc/hostname",
+    description:
+      "Prints a file's entire contents to the terminal in one go. Also used to quickly concatenate multiple files together (cat file1 file2 > combined.txt).",
+    tags: ["linux", "filesystem", "basics"],
+  },
+  {
+    id: "10",
+    category: "cli",
+    os: "Linux",
+    title: "less — Page Through a File",
+    command: "less /var/log/syslog",
+    description:
+      "Opens a file in a scrollable pager instead of dumping it all to the screen at once — essential for large log files. Use '/searchterm' to search and 'q' to quit.",
+    tags: ["linux", "logs", "basics"],
+  },
+  {
+    id: "11",
+    category: "cli",
+    os: "Linux",
+    title: "head — View the Start of a File",
+    command: "head -n 20 access.log",
+    description:
+      "Prints the first N lines of a file (default 10). Handy for peeking at a huge file's structure without opening the whole thing.",
+    tags: ["linux", "logs", "basics"],
+  },
+  {
+    id: "12",
+    category: "cli",
+    os: "Linux",
+    title: "tail — View the End of a File",
+    command: "tail -f /var/log/auth.log",
+    description:
+      "Prints the last N lines of a file (default 10). -f 'follows' the file, streaming new lines live as they're written — the standard way to watch a log in real time.",
+    tags: ["linux", "logs", "basics"],
+  },
+  {
+    id: "13",
+    category: "cli",
+    os: "Linux",
+    title: "echo — Print Text / Expand Variables",
+    command: 'echo "$PATH"',
+    description:
+      "Prints text or an expanded variable to the terminal. Also commonly used with redirection to write content into a file, e.g. appending a line to a config.",
+    tags: ["linux", "shell", "basics"],
+  },
+  {
+    id: "14",
+    category: "cli",
+    os: "Linux",
+    title: "find — Search the Filesystem",
+    command: "find /home -name '*.log' -mtime -1",
+    description:
+      "Recursively searches a directory tree by name, type, size, permissions, or modification time. Here it finds every .log file under /home modified in the last day.",
+    tags: ["linux", "filesystem", "enumeration"],
+  },
+  {
+    id: "15",
+    category: "cli",
+    os: "Linux",
+    title: "grep — Search Text with Patterns",
+    command: "grep -rn 'ERROR' /var/log/app/",
+    description:
+      "Searches file contents for a pattern. -r recurses through directories, -n prints matching line numbers. Pair with -E for extended regular expressions.",
+    tags: ["linux", "text-processing", "logs"],
+  },
+  {
+    id: "16",
+    category: "cli",
+    os: "Linux",
+    title: "chmod — Change File Permissions",
+    command: "chmod 755 deploy.sh",
+    description:
+      "Sets read/write/execute permissions for owner, group, and others using octal notation (7=rwx, 5=r-x). 755 is the classic 'executable script, readable by everyone' set.",
+    tags: ["linux", "permissions", "filesystem"],
+  },
+  {
+    id: "17",
+    category: "cli",
+    os: "Linux",
+    title: "chown — Change File Ownership",
+    command: "chown -R www-data:www-data /var/www/html",
+    description:
+      "Changes the user and group that own a file or directory. -R applies it recursively — common after deploying files as root that a service account needs to own.",
+    tags: ["linux", "permissions", "filesystem"],
+  },
+  {
+    id: "18",
+    category: "cli",
+    os: "Linux",
+    title: "sudo — Run as Another User (Superuser)",
+    command: "sudo systemctl restart nginx",
+    description:
+      "Executes a single command with elevated (typically root) privileges, prompting for your own password rather than root's. 'sudo -l' shows exactly what you're permitted to run.",
+    tags: ["linux", "permissions", "administration"],
+  },
+  {
+    id: "19",
+    category: "cli",
+    os: "Linux",
+    title: "whoami — Current Username",
+    command: "whoami",
+    description:
+      "Prints the username of the currently logged-in (or currently effective, if you've sudo'd/su'd) user. A one-word sanity check for which account a shell is running as.",
+    tags: ["linux", "basics", "enumeration"],
+  },
+  {
+    id: "20",
+    category: "cli",
+    os: "Linux",
+    title: "history — Command History",
+    command: "history | grep ssh",
+    description:
+      "Lists every command previously run in the shell session, numbered. Re-run any entry with '!<number>' instead of retyping it.",
+    tags: ["linux", "shell", "basics"],
+  },
+  {
+    id: "21",
+    category: "cli",
+    os: "Linux",
+    title: "man — Manual Pages",
+    command: "man tar",
+    description:
+      "Opens the full reference manual for a command — usage, every flag, and examples. Almost always faster and more complete than a web search for anything already installed on the box.",
+    tags: ["linux", "basics", "documentation"],
+  },
+  {
+    id: "22",
+    category: "cli",
+    os: "Linux",
+    title: "ps — Snapshot of Running Processes",
+    command: "ps aux",
+    description:
+      "Lists every running process with its PID, owning user, CPU/memory usage, and full command line. 'aux' shows all processes, for all users, in a user-oriented format.",
+    tags: ["linux", "processes", "enumeration"],
+  },
+  {
+    id: "23",
+    category: "cli",
+    os: "Linux",
+    title: "top — Live Process Monitor",
+    command: "top",
+    description:
+      "Opens a live, auto-refreshing view of running processes sorted by resource usage — the go-to first check when a box feels slow. Press 'q' to quit, 'k' to kill a PID.",
+    tags: ["linux", "processes", "monitoring"],
+  },
+  {
+    id: "24",
+    category: "cli",
+    os: "Linux",
+    title: "kill — Terminate a Process",
+    command: "kill -9 1234",
+    description:
+      "Sends a signal to a process by PID. -9 (SIGKILL) forces an immediate, un-catchable kill; a plain 'kill' sends SIGTERM first for a graceful shutdown.",
+    tags: ["linux", "processes", "administration"],
+  },
+  {
+    id: "25",
+    category: "cli",
+    os: "Linux",
+    title: "df — Disk Free Space",
+    command: "df -h",
+    description:
+      "Shows free and used disk space per mounted filesystem. -h prints sizes in human-readable form — usually the first thing to check when a box says 'no space left on device.'",
+    tags: ["linux", "disk", "monitoring"],
+  },
+  {
+    id: "26",
+    category: "cli",
+    os: "Linux",
+    title: "du — Disk Usage",
+    command: "du -sh /var/log/*",
+    description:
+      "Shows how much disk space files/directories are actually consuming. -s summarizes each argument as a single total, -h makes it human-readable — great for hunting down what's filling a partition.",
+    tags: ["linux", "disk", "monitoring"],
+  },
+  {
+    id: "27",
+    category: "cli",
+    os: "Linux",
+    title: "free — Memory Usage",
+    command: "free -h",
+    description:
+      "Displays total, used, and available RAM and swap. -h formats the numbers in human-readable units — a quick way to confirm whether a slow box is memory-starved.",
+    tags: ["linux", "memory", "monitoring"],
+  },
+  {
+    id: "28",
+    category: "cli",
+    os: "Linux",
+    title: "ip — Network Interfaces & Routing",
+    command: "ip a\nip route",
+    description:
+      "The modern replacement for 'ifconfig'/'route'. 'ip a' lists all interfaces and their addresses; 'ip route' shows the routing table, including the default gateway.",
+    tags: ["linux", "networking", "enumeration"],
+  },
+  {
+    id: "29",
+    category: "cli",
+    os: "Linux",
+    title: "ping — Test Host Reachability",
+    command: "ping -c 4 8.8.8.8",
+    description:
+      "Sends ICMP echo requests to check whether a host is reachable and measure round-trip latency. -c 4 limits it to 4 packets instead of running forever.",
+    tags: ["linux", "networking", "basics"],
+  },
+  {
+    id: "30",
+    category: "cli",
+    os: "Linux",
+    title: "curl — Transfer Data / Test HTTP Endpoints",
+    command: "curl -sI https://example.com",
+    description:
+      "Sends an HTTP(S) request from the command line. -I fetches headers only, -s silences the progress meter — a fast way to sanity-check an endpoint or redirect chain without a browser.",
+    tags: ["linux", "networking", "http"],
+  },
+  {
+    id: "31",
+    category: "cli",
+    os: "Linux",
+    title: "ss — Socket Statistics",
+    command: "ss -tulpn",
+    description:
+      "Lists listening and established sockets with owning process info. The modern, faster replacement for 'netstat' — first stop for checking what's bound to which ports.",
+    tags: ["linux", "networking", "enumeration"],
+  },
+  {
+    id: "32",
+    category: "cli",
+    os: "Linux",
+    title: "ssh — Secure Shell Remote Login",
+    command: "ssh user@10.10.10.10 -p 22",
+    description:
+      "Opens an encrypted remote shell session on another machine. Add -i to specify a private key file, or -L/-R to set up port forwarding instead of (or alongside) a login shell.",
+    tags: ["linux", "networking", "remote-access"],
+  },
+  {
+    id: "33",
+    category: "cli",
+    os: "Linux",
+    title: "scp — Secure Copy Over SSH",
+    command: "scp file.txt user@10.10.10.10:/home/user/",
+    description:
+      "Copies files to or from a remote machine over an encrypted SSH connection, using the same syntax and auth as ssh. Add -r to copy an entire directory recursively.",
+    tags: ["linux", "networking", "file-transfer"],
+  },
+  {
+    id: "34",
+    category: "cli",
+    os: "Linux",
+    title: "tar — Archive & Compress Files",
+    command: "tar -czvf backup.tar.gz /var/www/html",
+    description:
+      "Bundles files into a single archive. -c creates, -z compresses with gzip, -v is verbose, -f names the output file. Use -xzvf to extract a .tar.gz back out.",
+    tags: ["linux", "filesystem", "backup"],
+  },
+  {
+    id: "35",
+    category: "cli",
+    os: "Linux",
+    title: "systemctl — Control systemd Services",
+    command: "systemctl status nginx\nsystemctl restart nginx",
+    description:
+      "Manages systemd-controlled services: check status, start/stop/restart, or enable a service to launch automatically on boot. The standard service manager on most modern distros.",
+    tags: ["linux", "services", "administration"],
+  },
+  {
+    id: "36",
+    category: "cli",
+    os: "Linux",
+    title: "journalctl — Query systemd Logs",
+    command: "journalctl -u nginx -f",
+    description:
+      "Reads the systemd journal — centralized logs for services and the boot process. -u filters to a specific unit, -f follows new entries live, similar to 'tail -f' but for systemd logs.",
+    tags: ["linux", "logs", "administration"],
+  },
+
+  // ---------------- Your Custom Commands (37–64) ----------------
+  {
+    id: "37",
     category: "cli",
     os: "Linux",
     title: "Find SUID Binaries",
@@ -65,7 +428,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "enumeration"],
   },
   {
-    id: "cli-02",
+    id: "38",
     category: "cli",
     os: "Linux",
     title: "Netcat Listener",
@@ -75,7 +438,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "netcat", "listener"],
   },
   {
-    id: "cli-03",
+    id: "39",
     category: "cli",
     os: "Linux",
     title: "SSH Local Port Forward",
@@ -85,7 +448,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "ssh", "pivoting", "tunneling"],
   },
   {
-    id: "cli-04",
+    id: "40",
     category: "cli",
     os: "Windows",
     title: "Enumerate Local Users",
@@ -95,7 +458,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "enumeration", "recon"],
   },
   {
-    id: "cli-07",
+    id: "41",
     category: "cli",
     os: "Linux",
     title: "Check Sudo Permissions",
@@ -105,7 +468,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "enumeration", "sudo"],
   },
   {
-    id: "cli-08",
+    id: "42",
     category: "cli",
     os: "Linux",
     title: "Enumerate Cron Jobs",
@@ -115,7 +478,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "cron", "enumeration"],
   },
   {
-    id: "cli-09",
+    id: "43",
     category: "cli",
     os: "Linux",
     title: "Find World-Writable Files & Dirs",
@@ -125,7 +488,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "enumeration"],
   },
   {
-    id: "cli-10",
+    id: "44",
     category: "cli",
     os: "Linux",
     title: "List Linux Capabilities",
@@ -135,7 +498,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "enumeration", "capabilities"],
   },
   {
-    id: "cli-11",
+    id: "45",
     category: "cli",
     os: "Linux",
     title: "Run LinPEAS",
@@ -146,7 +509,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "privesc", "enumeration", "automation"],
   },
   {
-    id: "cli-12",
+    id: "46",
     category: "cli",
     os: "Linux",
     title: "Serve Files over HTTP",
@@ -156,7 +519,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "file-transfer", "python"],
   },
   {
-    id: "cli-13",
+    id: "47",
     category: "cli",
     os: "Linux",
     title: "Active Listening Ports & Sockets",
@@ -166,7 +529,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "enumeration", "networking"],
   },
   {
-    id: "cli-14",
+    id: "48",
     category: "cli",
     os: "Linux",
     title: "Stabilize a Raw Reverse Shell",
@@ -177,7 +540,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "reverse-shell", "post-exploitation"],
   },
   {
-    id: "cli-15",
+    id: "49",
     category: "cli",
     os: "Linux",
     title: "Recursive Secret Grep",
@@ -188,7 +551,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "enumeration", "credentials"],
   },
   {
-    id: "cli-16",
+    id: "50",
     category: "cli",
     os: "Linux",
     title: "Kernel & OS Fingerprint",
@@ -198,7 +561,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "enumeration", "privesc"],
   },
   {
-    id: "cli-17",
+    id: "51",
     category: "cli",
     os: "Linux",
     title: "Read /etc/passwd for User Enumeration",
@@ -208,7 +571,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "enumeration"],
   },
   {
-    id: "cli-18",
+    id: "52",
     category: "cli",
     os: "Linux",
     title: "Generate an SSH Key Pair",
@@ -218,7 +581,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "ssh", "persistence"],
   },
   {
-    id: "cli-19",
+    id: "53",
     category: "cli",
     os: "Linux",
     title: "tmux Detachable Session",
@@ -228,7 +591,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["linux", "tooling", "workflow"],
   },
   {
-    id: "cli-20",
+    id: "54",
     category: "cli",
     os: "Windows",
     title: "System Information",
@@ -238,7 +601,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "enumeration", "privesc"],
   },
   {
-    id: "cli-21",
+    id: "55",
     category: "cli",
     os: "Windows",
     title: "Current Privileges",
@@ -248,7 +611,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "privesc", "enumeration"],
   },
   {
-    id: "cli-22",
+    id: "56",
     category: "cli",
     os: "Windows",
     title: "Group Memberships",
@@ -258,7 +621,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "enumeration"],
   },
   {
-    id: "cli-23",
+    id: "57",
     category: "cli",
     os: "Windows",
     title: "Active Connections & Owning Process",
@@ -268,7 +631,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "enumeration", "networking"],
   },
   {
-    id: "cli-24",
+    id: "58",
     category: "cli",
     os: "Windows",
     title: "Scheduled Tasks Enumeration",
@@ -278,7 +641,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "privesc", "enumeration", "persistence"],
   },
   {
-    id: "cli-25",
+    id: "59",
     category: "cli",
     os: "Windows",
     title: "Download File with PowerShell",
@@ -289,7 +652,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "powershell", "file-transfer"],
   },
   {
-    id: "cli-26",
+    id: "60",
     category: "cli",
     os: "Windows",
     title: "certutil Download Trick",
@@ -300,7 +663,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "file-transfer", "living-off-the-land"],
   },
   {
-    id: "cli-27",
+    id: "61",
     category: "cli",
     os: "Windows",
     title: "Local Administrators Group",
@@ -310,7 +673,7 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     tags: ["windows", "enumeration", "privesc"],
   },
   {
-    id: "cli-28",
+    id: "62",
     category: "cli",
     os: "Windows",
     title: "Dump Credentials with Mimikatz",
@@ -319,6 +682,26 @@ const CHEAT_SHEET_DATA: CheatEntry[] = [
     description:
       "Extracts plaintext passwords, hashes, and Kerberos tickets from LSASS memory for every logged-on user. Requires SYSTEM/admin and gets flagged instantly by any modern AV/EDR — a post-exploitation staple in labs.",
     tags: ["windows", "credentials", "post-exploitation"],
+  },
+  {
+    id: "63",
+    category: "cli",
+    os: "Linux",
+    title: "Find World-Writable Files & Dirs (Alt)",
+    command: "find / -writable -type d 2>/dev/null",
+    description:
+      "Surfaces directories the current user can modify system-wide. Useful for dropping binaries or finding writable script locations.",
+    tags: ["linux", "privesc", "enumeration"],
+  },
+  {
+    id: "64",
+    category: "cli",
+    os: "Linux",
+    title: "List Running Processes Detailed",
+    command: "ps aux | grep root",
+    description:
+      "Lists all processes running under the root account to spot vulnerable background daemons.",
+    tags: ["linux", "enumeration", "processes"],
   },
   {
     id: "cli-05",
