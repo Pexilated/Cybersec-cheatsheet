@@ -2309,3 +2309,10 @@ function EmptyState({ message }: { message: string }) {
     </div>
   );
 }
+
+
+<footer className="w-full text-center py-6 text-xs text-zinc-500 border-t border-zinc-800 mt-12">
+  <p>
+    Created by <span className="text-emerald-400 font-mono font-medium">Abed.exe</span> • <span className="text-zinc-400">v2.0</span>
+  </p>
+</footer>
